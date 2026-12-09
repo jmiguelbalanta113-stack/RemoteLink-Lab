@@ -1,8 +1,53 @@
-<script src="/socket.io/socket.io.js"></script>
-<script>
-  var socket = io.connect('http://localhost');
-  socket.on('news', function (data) {
-    console.log(data);
-    socket.emit('my other event', { my: 'data' });
-  });
-</script>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoteLink Security Lab</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+  margin: 0;
+}
+main {
+  background: #1e293b;
+  padding: 28px;
+  border-radius: 14px;
+  width: min(360px, 85%);
+}
+h1 { color: #38bdf8; }
+li { margin: 12px 0; }
+button {
+  padding: 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+</style>
+</head>
+<body>
+<main>
+<h1>RemoteLink Lab</h1>
+<p>Laboratorio educativo de seguridad digital.</p>
+<h3>¿Cómo reconocer el phishing?</h3>
+<ul>
+<li>Revisa cuidadosamente el dominio del enlace.</li>
+<li>Desconfía de mensajes urgentes o amenazantes.</li>
+<li>No introduzcas contraseñas en páginas desconocidas.</li>
+<li>Activa la autenticación en dos pasos.</li>
+</ul>
+<button onclick="document.getElementById('info').hidden = false">
+Ver recomendación
+</button>
+<p id="info" hidden>
+Nunca compartas tus contraseñas mediante enlaces.
+</p>
+</main>
+</body>
+</html>
