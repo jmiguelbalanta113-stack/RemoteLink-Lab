@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoteLink - Sesiones</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+}
+main {
+  background: #1e293b;
+  padding: 25px;
+  border-radius: 14px;
+  width: min(360px, 85%);
+}
+button {
+  padding: 12px;
+  margin-top: 12px;
+  width: 100%;
+  cursor: pointer;
+}
+#link {
+  overflow-wrap: anywhere;
+  color: #38bdf8;
+}
+</style>
+</head>
+<body>
+<main>
+<h2>RemoteLink</h2>
+<p>Generador de invitaciones de prueba.</p>
+<button id="generate">Crear invitación</button>
+<p id="code"></p>
+<p id="link"></p>
+<button id="copy" hidden>Copiar enlace</button>
+<p>Esta demostración no permite controlar dispositivos ni recopila contraseñas.</p>
+<script>
+let invitation = "";
+
+document.getElementById("generate").onclick = () => {
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
+  invitation = Array.from(bytes, b =>
+    b.toString(16).padStart(2, "0")
+  ).join("");
+
+  const url = location.origin +
+    location.pathname.replace(/[^/]*$/, "") +
+    "sesion.html#" + invitation;
+
+  document.getElementById("code").textContent =
+    "Código de prueba: " + invitation;
+
+  document.getElementById("link").textContent = url;
+  document.getElementById("copy").hidden = false;
+};
+
+document.getElementById("copy").onclick = async () => {
+  await navigator.clipboard.writeText(
+    document.getElementById("link").textContent
+  );
+  document.getElementById("copy").textContent = "Copiado";
+};
+</script>
+</main>
+</body>
+</html>
