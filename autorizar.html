@@ -1,0 +1,61 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RemoteLink - Autorización</title>
+<style>
+body {
+  background: #101827;
+  color: white;
+  font-family: Arial;
+  display: grid;
+  place-items: center;
+  min-height: 90vh;
+}
+main {
+  background: #1e293b;
+  padding: 28px;
+  border-radius: 14px;
+  width: min(340px, 85%);
+  text-align: center;
+}
+button {
+  padding: 13px;
+  width: 100%;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.accept { background: #22c55e; }
+.reject { background: #ef4444; color: white; }
+</style>
+</head>
+<body>
+<main>
+<h2>RemoteLink</h2>
+<p>Solicitud de sesión de demostración</p>
+<p id="session"></p>
+<p>Esta prueba no permite acceder ni controlar tu teléfono.</p>
+<button class="accept" onclick="answer('Aceptada')">
+Aceptar demostración
+</button>
+<button class="reject" onclick="answer('Rechazada')">
+Rechazar
+</button>
+<p id="result"></p>
+<script>
+const code = location.hash.slice(1);
+document.getElementById("session").textContent =
+  code ? "Código de prueba: " + code : "Sin código de invitación";
+
+function answer(value) {
+  document.getElementById("result").textContent =
+    "Demostración " + value + ". No se inició ninguna conexión.";
+}
+</script>
+</main>
+</body>
+</html>
